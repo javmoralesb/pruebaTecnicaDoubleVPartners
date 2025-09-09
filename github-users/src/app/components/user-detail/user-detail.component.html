@@ -1,0 +1,19 @@
+<a [routerLink]="['/search']" [queryParams]="q ? { q: q } : null">← Volver</a>
+
+<div *ngIf="errorMessage" style="color:#b00020">{{ errorMessage }}</div>
+
+<div *ngIf="user">
+  <h2>{{ user.login }}</h2>
+  <img [src]="user.avatar_url" alt="avatar" width="120" height="120" style="border-radius:50%;"/>
+  <p><strong>Nombre:</strong> {{ user.name || 'N/D' }}</p>
+  <p><strong>Ubicación:</strong> {{ user.location || 'N/D' }}</p>
+  <p><strong>Repos públicos:</strong> {{ user.public_repos }}</p>
+  <p><strong>Seguidores:</strong> {{ user.followers }} — <strong>Seguidos:</strong> {{ user.following }}</p>
+
+  <canvas
+    baseChart
+    [data]="chartData"
+    [options]="chartOptions"
+    [type]="'bar'">
+  </canvas>
+</div>

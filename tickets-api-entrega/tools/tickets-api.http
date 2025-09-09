@@ -1,0 +1,11 @@
+# Tickets API - VS Code REST Client
+@baseUrl = http://localhost:8080
+
+### REST - Create Ticket
+POST {{baseUrl}}/api/tickets
+Content-Type: application/json
+
+{
+  "username": "javier",
+  "status": "OPEN"
+}

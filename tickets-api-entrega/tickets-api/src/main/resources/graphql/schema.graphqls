@@ -1,0 +1,26 @@
+type Ticket {
+  id: ID!
+  username: String!
+  status: String!
+  createdAt: String!
+  updatedAt: String!
+}
+
+type TicketPage {
+  content: [Ticket!]!
+  totalElements: Int!
+  totalPages: Int!
+  number: Int!
+  size: Int!
+}
+
+type Query {
+  tickets(username: String, status: String, page: Int = 0, size: Int = 10): TicketPage!
+  ticket(id: ID!): Ticket!
+}
+
+type Mutation {
+  createTicket(username: String!, status: String = "OPEN"): Ticket!
+  updateTicket(id: ID!, username: String!, status: String): Ticket!
+  deleteTicket(id: ID!): Boolean!
+}

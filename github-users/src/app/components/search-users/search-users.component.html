@@ -1,0 +1,30 @@
+<div class="mb-3 d-flex gap-2">
+  <input class="form-control w-auto"
+         [(ngModel)]="term"
+         [ngModelOptions]="{ standalone: true }"
+         required minlength="4"
+         #termCtrl="ngModel"
+         placeholder="usuario de GitHub" />
+
+  <button class="btn btn-primary"
+          (click)="search()"
+          [disabled]="(termCtrl.invalid && !term.toLowerCase().includes('doublevpartners')) || loading">
+    <i class="fa fa-search me-1"></i> Buscar
+  </button>
+</div>
+
+<app-error-banner [message]="errorMessage" *ngIf="!loading"></app-error-banner>
+<div *ngIf="loading">Cargando...</div>
+
+<ul class="list-group mb-3" *ngIf="!loading">
+  <li class="list-group-item" *ngFor="let u of users">
+    <a [routerLink]="['/user', u.login]" [queryParams]="{ score: u.score, q: term }">
+      {{ u.login }} (ID: {{ u.id }}) — score: {{ u.score | number:'1.0-0' }}
+    </a>
+  </li>
+</ul>
+
+<div *ngIf="barData?.labels?.length">
+  <h3 class="h6">Seguidores (Top 10 resultados)</h3>
+  <canvas baseChart [data]="barData" [options]="barOptions" [type]="'bar'"></canvas>
+</div>
